@@ -1,0 +1,9 @@
+# Spring Websites crawler policy (updated 2026-10-18)
+# Stance: Open. We want to be found in search and cited in AI answers,
+# including live-answer bots (OAI-SearchBot, ChatGPT-User, PerplexityBot,
+# ClaudeBot) and training crawlers (GPTBot, Google-Extended, CCBot).
+# This is a deliberate choice, not a default.
+User-agent: *
+Allow: /
+
+Sitemap: https://springwebsites.com/sitemap.xml

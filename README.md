@@ -19,6 +19,7 @@ Each teaser lives in its own subfolder, so every site gets a unique address:
 | Frenchy’s Auto Repair (Wallingford, CT) | https://preview.springwebsites.com/frenchys-auto-repair/ | `frenchys-auto-repair/` |
 | The North House (Avon, CT) | https://preview.springwebsites.com/the-north-house/ | `the-north-house/` |
 | luinobrega.com Astro rebuild (review only, not listed on the hub page; built from Spring-Hostinger/luinobrega.com branch claude/astro-rebuild with scripts/build-preview.mjs) | https://preview.springwebsites.com/luinobrega-astro/ | `luinobrega-astro/` |
+| springwebsites.com Astro rebuild (review only, not listed on the hub page; built from Spring-Hostinger/springwebsites.com branch claude/astro-rebuild with scripts/build-preview.mjs; the contact form does not send here) | https://preview.springwebsites.com/springwebsites-astro/ | `springwebsites-astro/` |
 
 ## Why this exists
 
