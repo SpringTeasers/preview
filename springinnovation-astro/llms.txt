@@ -1,0 +1,56 @@
+# Spring Innovation, Inc.
+
+> Spring Innovation is an AI automation company in North Haven, Connecticut, founded by Lui Nobrega. It builds AI phone agents (AI receptionists), AI ticket handling, custom AI agents, and workflow automation for small and mid-sized businesses across the United States. Every system is custom built around how the business already works, connected to its existing tools, and supported after launch. Projects get a maximum cost estimate upfront.
+
+## Key pages
+
+- [AI Phone Support](https://www.springinnovation.com/services/ai-phone-support): what an AI receptionist does, how calls are answered 24/7, booked, and transferred to people, and what it costs.
+- [AI Ticket Handling](https://www.springinnovation.com/services/ai-ticket-handling): how AI triages, answers, and routes support tickets inside an existing help desk or shared inbox.
+- [Custom AI Agent Development](https://www.springinnovation.com/services/ai-agent-development): custom AI agents and agent teams for research, data entry, and follow-ups, with human approval steps.
+- [Workflow Automation](https://www.springinnovation.com/services/workflow-automation): connecting CRMs, ERPs, inboxes, and spreadsheets, cleaning data, and automating document processing.
+- [AI Receptionist vs Answering Service](https://www.springinnovation.com/guides/ai-receptionist-vs-answering-service): an honest comparison of ready-made AI apps, live answering services, and custom AI voice agents.
+- [All AI Services](https://www.springinnovation.com/services): overview of the services and how to pick one.
+- [About](https://www.springinnovation.com/about): who runs Spring Innovation, how engagements work, and company facts.
+- [Contact](https://www.springinnovation.com/contact): call or text, email, or book a free strategy call.
+
+## Data and document work
+
+Alongside the four main services, Spring Innovation builds these as custom projects:
+
+- **Data Transformation**: turns raw, siloed, unstructured data into clean, consistent datasets that reporting and decisions can rely on.
+- **Data Scraping and Enrichment**: automated pipelines that pull data from the web, APIs, or existing datasets, then validate and enrich it with firmographic, contact, and ranking detail.
+- **Document and Email Processing**: automates sales proposals, purchase orders, and other repetitive document work, typically with AI-driven OCR that posts results straight into an ERP or CRM.
+- **AI Agents and Chat Portals**: branded AI agents trained on internal documentation and product data, for customer support or internal help.
+- **Inquiry and Response Automation**: aggregates website forms, social comments, and online reviews into one dashboard with automated routing and AI-assisted replies.
+- **Print and Mail Management**: document tracking and print standardization for high-volume transactional mail.
+
+## How engagements work
+
+1. Discovery call or site visit to learn how the business runs.
+2. Solution blueprint: workflows, integrations, and data structures.
+3. Build alongside existing systems with no downtime, testing each part.
+4. Launch, team training, and ongoing tuning: weekly meetings for the first month, then monthly, then quarterly.
+
+## Frequently asked questions
+
+**What does a project cost?** A maximum project cost is estimated upfront for the agreed scope, so there are no surprise increases.
+
+**Will AI replace my staff?** No. AI handles routine steps, and the business decides which actions or calls always go to a person.
+
+**Which tools can it connect to?** CRMs, ERPs, help desks, databases, calendars, shared inboxes, and most platforms with an API.
+
+**Is data kept secure?** Most work happens behind client firewalls over secure VPN access, often protected by Okta or a similar identity platform, following the client's security protocols.
+
+## About
+
+- Legal name: Spring Innovation, Inc.
+- Founder: Lui Nobrega (https://www.linkedin.com/in/luinobrega)
+- Address: 57 Dodge Avenue, Suite 203, North Haven, CT 06473, United States
+- Phone (call or text): 1-203-442-4258
+- Email: info@springinnovation.com
+- Hours: Monday to Friday, 09:00 to 17:00 Eastern
+- Service area: Connecticut and the United States
+- Sister studio for websites: https://springwebsites.com
+- YouTube: https://www.youtube.com/@SpringInnovation
+- Instagram: https://www.instagram.com/springinnovation/
+- Founded: 2018

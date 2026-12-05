@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Only real, indexable URLs belong here.
+  /projects and /faq are intentionally absent: .htaccess 302s them to homepage
+  anchors, and redirect targets do not belong in a sitemap.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://www.springinnovation.com/</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/services</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/services/ai-phone-support</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/services/ai-ticket-handling</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/services/ai-agent-development</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/services/workflow-automation</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/guides/ai-receptionist-vs-answering-service</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/about</loc><lastmod>2026-10-18</lastmod></url>
+    <url><loc>https://www.springinnovation.com/contact</loc><lastmod>2026-08-11</lastmod></url>
+    <url><loc>https://www.springinnovation.com/privacy</loc><lastmod>2026-08-11</lastmod></url>
+    <url><loc>https://www.springinnovation.com/terms</loc><lastmod>2026-08-11</lastmod></url>
+</urlset>
