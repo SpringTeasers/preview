@@ -1,0 +1,6 @@
+# https://luinobrega.com/robots.txt
+# Open policy: search engines and AI assistants are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://luinobrega.com/sitemap.xml
