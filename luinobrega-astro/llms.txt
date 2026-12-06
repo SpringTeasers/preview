@@ -1,6 +1,6 @@
 # Lui Nobrega
 
-> Lui Nobrega is an AI automation consultant and software developer in Wallingford, Connecticut. He founded Spring Innovation, Inc., which builds AI agents, AI voice agents and workflow automation for small and mid-sized businesses in Connecticut and across the US. He has 30+ years of experience in data analytics, data pipelines, dashboards and custom software, including roles at Recruitics, Anthem (now Elevance Health) and Xerox.
+> Lui Nobrega is an AI Automation Consultant in North Haven, Connecticut. He founded Spring Innovation, Inc., which builds AI agents, AI voice agents and workflow automation for small and mid-sized businesses in Connecticut and across the US. He has 30+ years of experience in data analytics, data pipelines, dashboards and custom software, including roles at Recruitics, Anthem (now Elevance Health) and Xerox.
 
 ## Key pages
 
@@ -12,10 +12,13 @@
 
 - [Spring Innovation, Inc.](https://www.springinnovation.com/): Lui's company. AI agent and team development, AI ticket handling, AI phone support.
 - [Spring Websites](https://springwebsites.com/): Connecticut web design studio Lui runs for small businesses.
+- [IntellaType](https://intellatype.com/): Lui's app for writing a book with an AI helper, made by Spring Innovation. [About page](https://intellatype.com/about/).
 - [LinkedIn](https://www.linkedin.com/in/luinobrega): professional profile.
 
 ## Contact
 
-- Based in: Wallingford, Connecticut, USA. Works remotely with clients across the US.
+- Job title: AI Automation Consultant
+- Experience: 30+ years
+- Address: 57 Dodge Ave, Suite 203, North Haven, CT 06473, USA. Works remotely with clients across the US.
 - Email: lui@springinnovation.com
 - Phone: (203) 317-9892

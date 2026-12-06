@@ -3977,3 +3977,98 @@ body.modal-open #scroll-top {
     padding-bottom: 150px;
   }
 }
+
+/*--------------------------------------------------------------
+# Service pages (SPR-377)
+--------------------------------------------------------------*/
+.service-page .service-breadcrumb {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.service-page .service-breadcrumb a {
+  color: var(--accent-color);
+}
+
+.service-page .about-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.service-page .service-builds {
+  padding: 2rem;
+  border: 2px solid color-mix(in srgb, var(--accent-color), transparent 90%);
+  border-radius: 20px;
+  background-color: var(--surface-color);
+}
+
+.service-page .service-builds h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.service-page .service-builds .service-icon {
+  margin-bottom: 1.25rem;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  width: 56px;
+  height: 56px;
+}
+
+.service-page .service-builds .service-icon i {
+  font-size: 28px;
+  color: var(--accent-color);
+}
+
+.service-page .service-builds li {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+
+.service-page .service-builds li i {
+  color: var(--accent-color);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.testimonials .service-testimonial,
+.testimonials .service-testimonial:nth-child(n) {
+  margin-top: 0;
+  height: 100%;
+}
+
+.testimonials .service-testimonial .testimonial-content {
+  height: 100%;
+  padding-top: 2rem;
+}
+
+.testimonials .service-testimonial .testimonial-content:hover {
+  transform: none;
+}
+
+.testimonials .service-testimonial blockquote p {
+  line-height: 1.55;
+}
+
+.services .service-card .service-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+.services .service-card .service-more:hover i {
+  transform: translateX(4px);
+}
+
+.services .service-card .service-more i {
+  transition: transform 0.3s ease;
+}
