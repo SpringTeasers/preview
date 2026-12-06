@@ -4072,3 +4072,11 @@ body.modal-open #scroll-top {
 .services .service-card .service-more i {
   transition: transform 0.3s ease;
 }
+
+.services.service-projects .service-card {
+  padding: 30px;
+}
+
+.services.service-projects .service-card h3 {
+  font-size: 1.3rem;
+}
