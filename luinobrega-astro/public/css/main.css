@@ -254,9 +254,9 @@ h6 {
   border: 0;
   padding: 0;
   color: #fff;
-  background: rgba(31, 31, 31, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  /* Opaque, with a hairline and shadow, so page text scrolling under it never shows through. */
+  background: #1f1f1f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.45);
   font-size: 24px;
   line-height: 1;
   display: flex;
@@ -277,7 +277,7 @@ h6 {
 
 .header .header-toggle:hover {
   color: #fff;
-  background: rgba(60, 60, 60, 0.85);
+  background: #3a3a3a;
 }
 
 .header .header-toggle:focus-visible {
@@ -4004,27 +4004,35 @@ body.modal-open #scroll-top {
 # Widths are driven by the content column (auto-fit grids, flex-wrap), not the viewport,
 # because the fixed sidebar takes 330px on desktop.
 --------------------------------------------------------------*/
-.svc-hero,
-.svc-problem,
-.svc-guide,
-.svc-builds,
-.svc-plan,
-.svc-proof,
-.svc-projects,
-.svc-cta,
-.svc-more {
+.svc {
   --svc-blue: #5ab5ee;
   --svc-muted: color-mix(in srgb, var(--default-color), transparent 22%);
   --svc-line: color-mix(in srgb, var(--default-color), transparent 88%);
   padding: clamp(48px, 6vw, 80px) 0;
 }
 
-.svc-builds .section-title,
-.svc-plan .section-title,
-.svc-proof .section-title,
-.svc-projects .section-title,
-.svc-more .section-title {
+/* Side gutters: the content column sits beside a fixed sidebar on desktop, so the default
+   12px container padding leaves text hugging the edges. */
+.svc > .container {
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.svc .section-title {
   padding-bottom: 40px;
+}
+
+/* On narrow screens the decorative bars beside a section title wrap under long headings. */
+@media (max-width: 575.98px) {
+  .svc .section-title h2::before,
+  .svc .section-title h2::after {
+    display: none;
+  }
+}
+
+/* Zero-specificity default so component rules can still ask for balance. */
+:where(.svc) p,
+:where(.svc) li {
+  text-wrap: pretty;
 }
 
 .svc-eyebrow {
@@ -4096,6 +4104,7 @@ body.modal-open #scroll-top {
 .svc-btn:focus-visible,
 .svc-breadcrumb a:focus-visible,
 .svc-quote__more summary:focus-visible,
+.svc-quote__less:focus-visible,
 .svc-quote__in:focus-visible {
   outline: 2px solid var(--svc-blue);
   outline-offset: 3px;
@@ -4112,15 +4121,26 @@ body.modal-open #scroll-top {
   padding-top: clamp(20px, 3vw, 40px);
 }
 
-.svc-hero::before {
+.svc-hero__visual {
+  position: relative;
+}
+
+/* Glow centred on the icon graphic. */
+.svc-hero__visual::before {
   content: "";
   position: absolute;
-  top: -140px;
-  right: -8%;
-  width: min(640px, 80%);
+  top: 50%;
+  left: 50%;
+  width: min(560px, 170%);
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(90, 181, 238, 0.2), rgba(90, 181, 238, 0) 70%);
+  z-index: -1; /* behind the hero text; the container is its own stacking context */
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(90, 181, 238, 0.22), rgba(90, 181, 238, 0) 70%);
   pointer-events: none;
+}
+
+.svc-flow {
+  position: relative;
 }
 
 .svc-breadcrumb {
@@ -4270,7 +4290,10 @@ body.modal-open #scroll-top {
 
   .svc-flow {
     max-width: 320px;
-    margin-inline: 0;
+  }
+
+  .svc-hero__visual {
+    padding: 12px 0;
   }
 }
 
@@ -4325,7 +4348,9 @@ body.modal-open #scroll-top {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  /* The face sits at the left edge of the source photo. A narrower crop anchored left brings it
+     closer to the middle of the frame. */
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: left center;
   border: 1px solid var(--svc-line);
@@ -4384,6 +4409,7 @@ body.modal-open #scroll-top {
 
   .svc-guide__photo img {
     width: 76px;
+    aspect-ratio: 4 / 5;
     border-radius: 16px;
   }
 
@@ -4403,7 +4429,7 @@ body.modal-open #scroll-top {
 .svc-build {
   flex: 1 1 260px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   padding: 20px;
   border: 1px solid var(--svc-line);
@@ -4431,6 +4457,7 @@ body.modal-open #scroll-top {
 
 .svc-build__text {
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 /* Plan: numbered stepper, across on wide screens and down on small ones */
@@ -4517,6 +4544,9 @@ body.modal-open #scroll-top {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px;
+  /* Each card is as tall as its own text: no stretched empty space, and opening one story
+     never moves or resizes the card beside it. */
+  align-items: start;
 }
 
 .svc-quote {
@@ -4528,11 +4558,6 @@ body.modal-open #scroll-top {
   border: 1px solid var(--svc-line);
   border-radius: 20px;
   background-color: var(--surface-color);
-}
-
-/* Once a story is opened the cards stack, so the long text gets a comfortable measure. */
-.svc-quotes:has(details[open]) {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .svc-quote__mark {
@@ -4609,8 +4634,65 @@ body.modal-open #scroll-top {
   margin-top: 1rem;
 }
 
-.svc-quote__rest p {
+.svc-quote__rest p,
+.svc-quote__rest li {
   color: color-mix(in srgb, var(--default-color), transparent 10%);
+}
+
+/* A paragraph whose lines are numbered points ("1. ..."): hanging indent, numbers kept as text. */
+.svc-quote__group {
+  margin: 0 0 1rem;
+}
+
+.svc-quote blockquote .svc-quote__group p {
+  margin-bottom: 0.6rem;
+}
+
+.svc-quote__group ol {
+  margin: 0;
+}
+
+.svc-quote__group li {
+  margin: 0 0 0.6rem;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.svc-quote__group li:last-child {
+  margin-bottom: 0;
+}
+
+/* Second "Show less" at the end of an opened story (shown by the page script). */
+.svc-quote__less {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 65%);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--default-color);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.svc-quote__less[hidden] {
+  display: none;
+}
+
+.svc-quote__less:hover {
+  border-color: var(--svc-blue);
+}
+
+.svc-quote__less i {
+  font-size: 0.85rem;
 }
 
 .svc-quote__by {
@@ -4620,6 +4702,13 @@ body.modal-open #scroll-top {
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--svc-line);
+}
+
+/* Keep the LinkedIn button clear of the fixed back-to-top button on narrow screens. */
+@media (max-width: 767.98px) {
+  .svc-quote__by {
+    padding-right: 60px;
+  }
 }
 
 .svc-quote__by img {
@@ -4694,9 +4783,35 @@ body.modal-open #scroll-top {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(145deg, rgba(90, 181, 238, 0.22), rgba(90, 181, 238, 0.04));
-  font-size: 3.25rem;
-  color: var(--svc-blue);
+  background-color: #17212b;
+}
+
+/* Projects without a picture: jigsaw pattern (same tile as the sidebar) under a blue glow,
+   with the service icon large in the middle. */
+.svc-project__media--icon {
+  background-image:
+    radial-gradient(circle at 50% 55%, rgba(90, 181, 238, 0.5), rgba(90, 181, 238, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M-1 2H36C36 8 33 9 33 13A9 9 0 0 0 51 13C51 9 48 8 48 2H81M2 -1V36C8 36 9 33 13 33A9 9 0 0 1 13 51C9 51 8 48 2 48V81' fill='none' stroke='white' stroke-opacity='.12' stroke-width='1.25'/%3E%3C/svg%3E"),
+    linear-gradient(145deg, #1d3a52, #14202b 70%);
+  background-size: 100% 100%, 80px 80px, 100% 100%;
+  background-repeat: no-repeat, repeat, no-repeat;
+  font-size: clamp(6.5rem, 9vw, 9rem);
+  line-height: 1;
+  color: #ffffff;
+}
+
+.svc-project__media--icon i {
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.45));
+}
+
+.svc-project__img--top {
+  object-position: center top;
+}
+
+@media (max-width: 575.98px) {
+  .svc-project__media {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .svc-project__media img {
@@ -4722,6 +4837,7 @@ body.modal-open #scroll-top {
 .svc-project p,
 .svc-other p {
   margin: 0;
+  text-wrap: balance;
   line-height: 1.6;
   color: var(--svc-muted);
 }
@@ -4785,8 +4901,19 @@ body.modal-open #scroll-top {
 }
 
 /* Closing call to action */
+.svc-projects {
+  padding-bottom: clamp(20px, 3vw, 40px);
+}
+
 .svc-cta {
+  padding-top: clamp(20px, 3vw, 40px);
   padding-bottom: clamp(24px, 3vw, 40px);
+}
+
+@media (max-width: 575.98px) {
+  .svc-cta__box {
+    padding: 32px 20px;
+  }
 }
 
 .svc-cta__box {
@@ -4808,6 +4935,7 @@ body.modal-open #scroll-top {
 }
 
 .svc-cta__box p {
+  text-wrap: balance;
   max-width: 60ch;
   margin: 0 auto 0.75rem;
   line-height: 1.65;
